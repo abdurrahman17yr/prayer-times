@@ -1,0 +1,12 @@
+/* Tailwind CSS v4 source. Build with:  npm run build:css
+   The built file (tailwind.css) is committed, so no build step is needed to run the site. */
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../js";
+@source "../../admin";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-display: "Tiro Bangla", "Noto Serif Bengali", Georgia, serif;
+}

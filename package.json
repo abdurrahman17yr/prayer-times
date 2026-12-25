@@ -1,0 +1,12 @@
+{
+  "name": "waqt-prayer-times",
+  "private": true,
+  "description": "Only needed to rebuild frontend/css/tailwind.css after changing class names.",
+  "scripts": {
+    "build:css": "tailwindcss -i frontend/css/tailwind.input.css -o frontend/css/tailwind.css"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

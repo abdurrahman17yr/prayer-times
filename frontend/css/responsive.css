@@ -1,0 +1,63 @@
+/* Mobile first: the base styles are for phones; larger screens and print go here. */
+@layer components {
+  @media (min-width: 420px) {
+    .brand-tag { display: block; }
+  }
+
+  @media screen and (max-width: 639px) {
+    /* icon-only print button, so the month controls stay on one row */
+    .month-nav .print-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    #print-calendar { width: 40px; padding: 0; }
+    .month-nav .btn { padding-inline: 12px; }
+  }
+
+  @media (min-width: 640px) {
+    .wrap { padding-inline: 24px; }
+    .times th, .times td { padding-inline: 9px; }
+    .hero { padding: 28px 28px 10px; }
+    .hero-title { font-size: 1.8rem; }
+    .cards { grid-template-columns: repeat(3, 1fr); }
+    .card { flex-direction: column; text-align: center; gap: 6px; padding: 18px 10px; }
+    .card .time { margin-left: 0; }
+    .card > svg { width: 36px; height: 36px; }
+    .fasting { grid-template-columns: 1fr 1fr 1.4fr; }
+    .fast-count { grid-column: auto; justify-content: center; }
+  }
+
+  @media (min-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr 1.15fr; align-items: center; gap: 32px; }
+    .hero-date .clock { font-size: 2.6rem; }
+    .unit span { font-size: 3.4rem; }
+    .sun-path { max-height: 210px; }
+    table.times { font-size: 0.98rem; }
+  }
+
+  @media (min-width: 1024px) {
+    .cards { grid-template-columns: repeat(6, 1fr); }
+    .card .time { font-size: 1.35rem; }
+  }
+
+  @media print {
+    @page { size: A4; margin: 10mm; }
+    :root, .dark, html.ramadan, html.ramadan.dark {
+      --bg: #fff; --bg-top: #fff; --surface: #fff; --surface-solid: #fff;
+      --ink: #000; --muted: #333; --line: #999;
+    }
+    body { background: #fff; }
+    .site-header, .site-footer, .page-pattern, .hero, .offer, .status, .toast, #today-title, #prayer-cards,
+    .month-nav, .skip-link, #ramadan-toggle, #print-ramadan, #fasting, .ramadan-head, #calendar-title { display: none !important; }
+    body[data-print="calendar"] #ramadan { display: none !important; }
+    body[data-print="ramadan"] #calendar-section { display: none !important; }
+    .ramadan-panel { border: 0; box-shadow: none; padding: 0; }
+    .wrap { max-width: none; padding: 0; }
+    .table-wrap { max-height: none; overflow: visible; border: 0; box-shadow: none; }
+    .print-heading { display: block; margin-bottom: 6px; font-weight: 700; }
+    table.times { font-size: 9pt; line-height: 1.3; }
+    .times th, .times td { padding: 2px 4px; border: 1px solid #999; position: static !important; }
+    .times th:first-child { padding-left: 6px; }
+    .times small { display: inline; margin-left: 6px; } /* one line per day, so a month fits one page */
+    .times thead th { background: #e6e6e6 !important; color: #000; }
+    .times tr.is-today td, .times tr.is-today th { background: #fff; color: #000; font-weight: 700; }
+    .times tr { break-inside: avoid; }
+  }
+}

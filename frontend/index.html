@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="bn" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ওয়াক্ত | বাংলাদেশের ৬৪ জেলার নামাজের সময়সূচি</title>
+  <meta name="description" content="বাংলাদেশের ৬৪ জেলার আজকের নামাজের সময়, পরবর্তী নামাজের লাইভ কাউন্টডাউন, মাসিক সময়সূচি এবং রমজানের সেহরি ও ইফতারের সময়।">
+  <meta name="theme-color" content="#06372b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ওয়াক্ত | বাংলাদেশের নামাজের সময়সূচি">
+  <meta property="og:description" content="৬৪ জেলার নামাজের সময়, লাইভ কাউন্টডাউন ও রমজান সময়সূচি।">
+  <meta property="og:locale" content="bn_BD">
+  <script src="js/theme-init.js"></script>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla&display=swap">
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebSite","name":"ওয়াক্ত","alternateName":"Waqt Prayer Times Bangladesh","inLanguage":["bn","en"],"description":"বাংলাদেশের ৬৪ জেলার নামাজের সময়সূচি"}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">মূল অংশে যান</a>
+  <div class="page-pattern" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap flex items-center justify-between gap-2 py-2.5">
+      <a class="brand" href="./">
+        <svg class="brand-mark" aria-hidden="true"><use href="assets/icons/sprite.svg#logo"></use></svg>
+        <span class="leading-tight">
+          <strong class="brand-name" data-i18n="brand">ওয়াক্ত</strong>
+          <small class="brand-tag" data-i18n="tagline">নামাজের সময়, বাংলাদেশ</small>
+        </span>
+      </a>
+      <div class="flex items-center gap-1.5">
+        <button type="button" id="district-button" class="pill" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#pin"></use></svg>
+          <span id="district-button-label">ঢাকা</span>
+        </button>
+        <button type="button" id="lang-toggle" class="icon-btn" aria-label="Switch to English">EN</button>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="ডার্ক মোড চালু করুন">
+          <svg class="icon theme-moon" aria-hidden="true"><use href="assets/icons/sprite.svg#moon"></use></svg>
+          <svg class="icon theme-sun" aria-hidden="true"><use href="assets/icons/sprite.svg#sun"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap space-y-6 py-4 sm:space-y-8 sm:py-6">
+    <div id="location-offer" class="offer" hidden>
+      <p data-i18n="locationPrompt">আপনার জেলা স্বয়ংক্রিয়ভাবে বেছে নিতে লোকেশন ব্যবহার করবেন?</p>
+      <div class="flex gap-2">
+        <button type="button" id="offer-allow" class="btn btn-primary" data-i18n="allow">লোকেশন ব্যবহার করুন</button>
+        <button type="button" id="offer-later" class="btn" data-i18n="later">পরে</button>
+      </div>
+    </div>
+
+    <div id="status" class="status" role="status" hidden>
+      <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#info"></use></svg>
+      <p id="status-text" class="flex-1"></p>
+      <button type="button" id="retry" class="btn">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#retry"></use></svg>
+        <span data-i18n="retry">আবার চেষ্টা করুন</span>
+      </button>
+    </div>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-date">
+          <h1 id="hero-title" class="hero-title">ঢাকা জেলার নামাজের সময়</h1>
+          <p id="date-bn" class="date-main">&nbsp;</p>
+          <p id="date-en">&nbsp;</p>
+          <p id="date-hijri">&nbsp;</p>
+          <p class="clock">
+            <span class="sr-only" data-i18n="nowTime">এখন সময়</span>
+            <span id="clock">--:--:--</span>
+          </p>
+        </div>
+
+        <div class="hero-next">
+          <p class="next-title">
+            <span data-i18n="nextPrayer">পরবর্তী নামাজ</span>: <strong id="next-name">…</strong>
+            <span id="next-time" class="next-time"></span>
+          </p>
+          <p class="countdown-caption" id="countdown-caption" data-i18n="timeLeft">সময় বাকি</p>
+          <div class="countdown" role="timer" aria-labelledby="countdown-caption">
+            <div class="unit"><span id="cd-h">--</span><small data-i18n="hours">ঘণ্টা</small></div>
+            <div class="unit"><span id="cd-m">--</span><small data-i18n="minutes">মিনিট</small></div>
+            <div class="unit"><span id="cd-s">--</span><small data-i18n="seconds">সেকেন্ড</small></div>
+          </div>
+          <div class="progress" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="পরবর্তী নামাজ পর্যন্ত অগ্রগতি">
+            <span id="progress-fill"></span>
+          </div>
+          <p class="progress-ends"><span id="progress-from"></span><span id="progress-to"></span></p>
+          <p id="current-waqt" class="current-waqt" aria-live="polite"></p>
+        </div>
+      </div>
+      <svg id="sun-path" class="sun-path" viewBox="0 0 360 120" role="img" aria-label="আজকের সূর্যের গতিপথ ও নামাজের ওয়াক্ত"></svg>
+    </section>
+
+    <section id="ramadan" class="ramadan-panel" aria-labelledby="ramadan-title" hidden>
+      <div class="ramadan-head flex items-start gap-3">
+        <svg class="lantern" aria-hidden="true"><use href="assets/icons/sprite.svg#lantern"></use></svg>
+        <div class="flex-1">
+          <h2 id="ramadan-title" class="section-title">রমজান</h2>
+          <p id="ramadan-note" class="muted"></p>
+        </div>
+      </div>
+      <div id="fasting" class="fasting" hidden>
+        <div class="fast-card">
+          <svg class="icon-lg" aria-hidden="true"><use href="assets/icons/sprite.svg#sehri"></use></svg>
+          <span data-i18n="sehri">সেহরির শেষ সময়</span>
+          <strong id="sehri-time">--</strong>
+        </div>
+        <div class="fast-card">
+          <svg class="icon-lg" aria-hidden="true"><use href="assets/icons/sprite.svg#iftar"></use></svg>
+          <span data-i18n="iftar">ইফতারের সময়</span>
+          <strong id="iftar-time">--</strong>
+        </div>
+        <div class="fast-count">
+          <span id="fast-label"></span>
+          <strong id="fast-countdown" role="timer">--:--:--</strong>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="ramadan-toggle" class="btn btn-gold" aria-expanded="false" aria-controls="ramadan-schedule">
+          <span data-i18n="fullRamadan">পুরো রমজানের সময়সূচি</span>
+        </button>
+        <button type="button" id="print-ramadan" class="btn" hidden>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#print"></use></svg>
+          <span data-i18n="print">প্রিন্ট করুন</span>
+        </button>
+      </div>
+      <div id="ramadan-schedule" class="table-wrap" hidden></div>
+    </section>
+
+    <section aria-labelledby="today-title">
+      <h2 id="today-title" class="section-title" data-i18n="todayTimes">আজকের সময়সূচি</h2>
+      <ol id="prayer-cards" class="cards"></ol>
+    </section>
+
+    <section id="calendar-section" aria-labelledby="calendar-title">
+      <div class="calendar-head">
+        <h2 id="calendar-title" class="section-title" data-i18n="monthly">মাসিক সময়সূচি</h2>
+        <div class="month-nav">
+          <button type="button" id="prev-month" class="icon-btn" aria-label="আগের মাস" data-i18n-label="prevMonth">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#left"></use></svg>
+          </button>
+          <span id="month-label" class="month-label" aria-live="polite"></span>
+          <button type="button" id="next-month" class="icon-btn" aria-label="পরের মাস" data-i18n-label="nextMonth">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#right"></use></svg>
+          </button>
+          <button type="button" id="this-month" class="btn" data-i18n="thisMonth">এই মাস</button>
+          <button type="button" id="print-calendar" class="btn">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#print"></use></svg>
+            <span class="print-label" data-i18n="print">প্রিন্ট করুন</span>
+          </button>
+        </div>
+      </div>
+      <p class="print-heading" id="print-heading"></p>
+      <div id="calendar" class="table-wrap"></div>
+      <p id="calendar-legend" class="legend" hidden><span class="dot" aria-hidden="true"></span> <span data-i18n="verifiedMark">যাচাইকৃত সূচি</span></p>
+      <p id="calendar-note" class="legend" role="status" hidden></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap grid gap-6 py-8 md:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <h2 data-i18n="aboutTitle">পরিচিতি</h2>
+        <p data-i18n="about">ওয়াক্ত বাংলাদেশের ৬৪ জেলার দৈনিক নামাজের সময় সহজভাবে দেখানোর একটি ওয়েবসাইট।</p>
+      </div>
+      <div>
+        <h2 data-i18n="sourceTitle">তথ্যের উৎস</h2>
+        <p data-i18n="source">নামাজের সময় Aladhan Prayer Times API থেকে নেওয়া হয় এবং নিজস্ব জ্যোতির্বৈজ্ঞানিক গণনা দিয়ে যাচাই করা হয়।</p>
+        <p id="official-source"></p>
+      </div>
+      <div>
+        <h2 data-i18n="methodTitle">গণনা পদ্ধতি</h2>
+        <p id="method-note"></p>
+      </div>
+      <div>
+        <h2 data-i18n="warningTitle">সতর্কীকরণ</h2>
+        <p data-i18n="warning">স্থানীয় মসজিদ বা ইসলামিক ফাউন্ডেশনের সূচির সাথে কয়েক মিনিট পার্থক্য হতে পারে। রোজা ও নামাজে সতর্কতার জন্য স্থানীয় সূচি মিলিয়ে নিন। হিজরি তারিখ ও রমজান চাঁদ দেখার ওপর নির্ভরশীল।</p>
+        <p data-i18n="privacy">পরিসংখ্যানের জন্য শুধু একটি এলোমেলো আইডি রাখা হয়। নাম, IP বা লোকেশন সংরক্ষণ করা হয় না।</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="location-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title" data-i18n="chooseDistrict">জেলা নির্বাচন করুন</h2>
+      <button type="button" id="dialog-close" class="icon-btn" aria-label="বন্ধ করুন" data-i18n-label="close">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#close"></use></svg>
+      </button>
+    </div>
+    <label class="field"><span data-i18n="division">বিভাগ</span>
+      <select id="division-select"></select>
+    </label>
+    <label class="field"><span data-i18n="district">জেলা</span>
+      <select id="district-select"></select>
+    </label>
+    <button type="button" id="gps-button" class="btn btn-primary w-full justify-center">
+      <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#gps"></use></svg>
+      <span data-i18n="useLocation">আমার লোকেশন থেকে খুঁজুন</span>
+    </button>
+    <p class="muted text-sm" data-i18n="locationPrivacy">আপনার অবস্থান শুধু এই ব্রাউজারে ব্যবহার হয়, কোথাও পাঠানো হয় না।</p>
+  </dialog>
+
+  <div id="toast" class="toast" role="alert" hidden></div>
+  <noscript><p class="wrap py-6">নামাজের সময় দেখতে ব্রাউজারে JavaScript চালু করুন।</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Render Blueprint: New → Blueprint → এই রিপোজিটরি বাছুন।
+services:
+  - type: web
+    name: waqt-prayer-times
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r backend/requirements.txt
+    # --no-access-log: ভিজিটরের অনুরোধের তালিকা লগে রাখা হয় না
+    startCommand: uvicorn backend.main:create_app --factory --host 0.0.0.0 --port $PORT --no-access-log
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: DATABASE_URL
+        sync: false

@@ -1,0 +1,18 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# local database
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# caches and dependencies
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+node_modules/
